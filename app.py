@@ -5,8 +5,7 @@ from pathlib import Path
 
 # =========================================================
 # SMART CAMPUS ENERGY MONITORING SYSTEM
-# Run: streamlit run app.py
-# Keep the monthly CSV in the same folder as this file.
+# Run using: streamlit run app.py
 # =========================================================
 
 st.set_page_config(
@@ -16,7 +15,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# ----------------------- THEME ---------------------------
+# ========================= DESIGN ========================
 
 st.markdown("""
 <style>
@@ -24,35 +23,39 @@ st.markdown("""
 
 html, body, [class*="css"] {
     font-family: 'DM Sans', sans-serif;
+    color: #26364d !important;
 }
+
 .stApp {
     background: #f3f6fb;
-    color: #182338;
 }
+
 .block-container {
     max-width: 1500px;
     padding-top: 1.5rem;
     padding-bottom: 2.5rem;
 }
+
 [data-testid="stSidebar"] {
     background: linear-gradient(180deg, #101d35 0%, #172b4d 100%);
 }
+
 [data-testid="stSidebar"] * {
     color: #eef4ff !important;
 }
-[data-testid="stSidebar"] .stCaption {
-    color: #aebed7 !important;
-}
+
 [data-testid="stSidebar"] [data-baseweb="select"] > div,
 [data-testid="stSidebar"] [data-baseweb="input"] > div {
     background: #233958;
     border-color: #405778;
 }
+
 h1, h2, h3 {
     font-family: 'Manrope', sans-serif;
-    color: #172b4d;
+    color: #172b4d !important;
     letter-spacing: -0.5px;
 }
+
 .hero {
     background: linear-gradient(115deg, #10213d 0%, #1b4265 60%, #167d78 100%);
     padding: 28px 32px;
@@ -61,20 +64,23 @@ h1, h2, h3 {
     margin-bottom: 22px;
     box-shadow: 0 12px 28px rgba(20, 48, 82, .14);
 }
+
 .hero h1 {
     color: white !important;
     font-size: 30px;
     margin: 0 0 8px 0;
 }
+
 .hero p {
-    color: #d6e5f5;
+    color: #d6e5f5 !important;
     margin: 0;
     font-size: 14px;
 }
+
 .hero-tag {
     display: inline-block;
     background: rgba(255,255,255,.13);
-    color: #e8f6ff;
+    color: #e8f6ff !important;
     border: 1px solid rgba(255,255,255,.2);
     padding: 6px 11px;
     border-radius: 30px;
@@ -82,58 +88,62 @@ h1, h2, h3 {
     margin-bottom: 12px;
     letter-spacing: .5px;
 }
+
 .metric-card {
-    background: #ffffff;
-    border: 1px solid #e5ebf3;
+    background: #ffffff !important;
+    border: 1px solid #dce5ef !important;
     border-radius: 16px;
     padding: 17px 19px;
     box-shadow: 0 5px 18px rgba(30, 55, 90, .045);
     min-height: 122px;
 }
+
 .metric-label {
-    color: #738198;
+    color: #52647d !important;
     font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: .7px;
+    opacity: 1 !important;
 }
+
 .metric-value {
-    color: #172b4d;
+    color: #142b49 !important;
+    -webkit-text-fill-color: #142b49 !important;
     font-family: 'Manrope', sans-serif;
     font-size: 25px;
     font-weight: 800;
     margin-top: 8px;
+    opacity: 1 !important;
 }
+
 .metric-note {
-    color: #7c8aa0;
+    color: #64748b !important;
     font-size: 11px;
     margin-top: 3px;
+    opacity: 1 !important;
 }
+
 .section-head {
     font-family: 'Manrope', sans-serif;
-    color: #172b4d;
+    color: #172b4d !important;
     font-size: 18px;
     font-weight: 800;
-    margin: 12px 0 12px 0;
+    margin: 12px 0;
 }
-.panel {
-    background: white;
-    border: 1px solid #e6ecf4;
-    border-radius: 16px;
-    padding: 16px 18px 8px 18px;
-    box-shadow: 0 5px 18px rgba(30, 55, 90, .035);
-}
+
 div[data-testid="stTabs"] button {
     border-radius: 10px;
     font-weight: 700;
+    color: #40516a !important;
+    opacity: 1 !important;
 }
+
 div[data-testid="stTabs"] button[aria-selected="true"] {
-    background: #e4f3f1;
-    color: #087c72;
+    background: #e4f3f1 !important;
+    color: #087e76 !important;
 }
-.stAlert {
-    border-radius: 12px;
-}
+
 [data-testid="stMetric"] {
     background: white;
     border: 1px solid #e6ecf4;
@@ -141,15 +151,37 @@ div[data-testid="stTabs"] button[aria-selected="true"] {
     border-radius: 15px;
     box-shadow: 0 5px 18px rgba(30, 55, 90, .04);
 }
+
+[data-testid="stMetricLabel"] {
+    color: #52647d !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: #142b49 !important;
+}
+
+[data-testid="stCaptionContainer"] {
+    color: #64748b !important;
+    opacity: 1 !important;
+}
+
 [data-testid="stDataFrame"] {
     border: 1px solid #e6ecf4;
     border-radius: 12px;
 }
-footer {visibility: hidden;}
+
+.stAlert {
+    border-radius: 12px;
+}
+
+footer {
+    visibility: hidden;
+}
 </style>
 """, unsafe_allow_html=True)
 
-# ----------------------- DATA ----------------------------
+
+# ========================= LOAD DATA =====================
 
 DATA_FILE = Path(__file__).parent / "smart_campus_energy_dataset_monthly.csv"
 
@@ -160,10 +192,14 @@ def load_data(path):
     data["Date"] = pd.to_datetime(data["Date"], errors="coerce")
 
     numeric_cols = [
-        "Consumption_kWh", "Estimated_Cost_INR",
-        "CO2_Emissions_tCO2", "Occupancy_Count",
-        "Energy_Intensity_kWh_per_person", "Peak_Load_kW",
-        "Solar_Generation_kWh", "Temperature_C"
+        "Consumption_kWh",
+        "Estimated_Cost_INR",
+        "CO2_Emissions_tCO2",
+        "Occupancy_Count",
+        "Energy_Intensity_kWh_per_person",
+        "Peak_Load_kW",
+        "Solar_Generation_kWh",
+        "Temperature_C"
     ]
 
     for col in numeric_cols:
@@ -180,7 +216,8 @@ def load_data(path):
         data[col] = data[col].fillna("").astype(str)
 
     data["Grid_Consumption_kWh"] = (
-        data["Consumption_kWh"] - data["Solar_Generation_kWh"]
+        data["Consumption_kWh"] -
+        data["Solar_Generation_kWh"]
     ).clip(lower=0)
 
     data["Day"] = data["Date"].dt.day_name()
@@ -199,7 +236,8 @@ if not DATA_FILE.exists():
 
 df = load_data(DATA_FILE)
 
-# ----------------------- SIDEBAR -------------------------
+
+# ========================= SIDEBAR =======================
 
 with st.sidebar:
     st.markdown("## ⚡ CAMPUS ENERGY")
@@ -242,11 +280,8 @@ with st.sidebar:
         default=["Actual", "Forecast"]
     )
 
-    st.markdown("---")
-    st.caption("CAMPUS ENERGY MONITORING")
-    st.caption("Academic demonstration • Synthetic dataset")
 
-# ----------------------- FILTER DATA ---------------------
+# ========================= FILTER DATA ===================
 
 filtered = df[
     df["Date"].dt.date.between(start_date, end_date)
@@ -259,19 +294,15 @@ actual = filtered[filtered["Data_Type"] == "Actual"].copy()
 forecast = filtered[filtered["Data_Type"] == "Forecast"].copy()
 
 if filtered.empty:
-    st.warning(
-        "No data matches the selected filters. "
-        "Please adjust the filters."
-    )
+    st.warning("No data matches the selected filters. Please adjust the filters.")
     st.stop()
 
-# ----------------------- HEADER --------------------------
+
+# ========================= HEADER ========================
 
 st.markdown("""
 <div class="hero">
-    <div class="hero-tag">
-        CHRIST UNIVERSITY • SMART CAMPUS INITIATIVE
-    </div>
+    <div class="hero-tag">CHRIST UNIVERSITY • SMART CAMPUS INITIATIVE</div>
     <h1>Energy Monitoring Dashboard</h1>
     <p>
         Monitor consumption, understand energy patterns and track
@@ -281,14 +312,15 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 st.markdown(
-    f"<div style='color:#718096;font-size:12px;margin:-8px 0 16px 2px;'>"
+    f"<div style='color:#52647d;font-size:12px;margin:-8px 0 16px 2px;'>"
     f"REPORTING PERIOD: <b>{start_date:%d %b %Y}</b> — "
     f"<b>{end_date:%d %b %Y}</b> &nbsp; • &nbsp; "
     f"{len(selected_buildings)} BUILDINGS SELECTED</div>",
     unsafe_allow_html=True
 )
 
-# ----------------------- KPI VALUES ----------------------
+
+# ========================= KPI VALUES ====================
 
 consumption = actual["Consumption_kWh"].sum()
 cost = actual["Estimated_Cost_INR"].sum()
@@ -354,24 +386,25 @@ with k5:
     )
 
 st.caption(
-    "KPI cards use actual records only. "
-    "Forecast values are displayed separately."
+    "KPI cards use actual records only. Forecast values are displayed separately."
 )
 
-# ----------------------- NAVIGATION ---------------------
+
+# ========================= NAVIGATION ====================
 
 overview, buildings, trends, prediction, alerts, sustainability = st.tabs([
-    "  Overview  ",
-    "  Buildings  ",
-    "  Trends  ",
-    "  Prediction  ",
-    "  Alerts  ",
-    "  Sustainability  "
+    "Overview",
+    "Buildings",
+    "Trends",
+    "Prediction",
+    "Alerts",
+    "Sustainability"
 ])
 
 chart_template = "plotly_white"
 
-# ----------------------- OVERVIEW ------------------------
+
+# ========================= OVERVIEW ======================
 
 with overview:
     st.markdown(
@@ -462,9 +495,7 @@ with overview:
             text_auto=".0f",
             title="Consumption by building",
             color="Consumption_kWh",
-            color_continuous_scale=[
-                "#b9dcd8", "#087e76"
-            ]
+            color_continuous_scale=["#b9dcd8", "#087e76"]
         )
 
         fig.update_layout(
@@ -524,7 +555,8 @@ with overview:
         hide_index=True
     )
 
-# ----------------------- BUILDINGS -----------------------
+
+# ========================= BUILDINGS =====================
 
 with buildings:
     st.markdown(
@@ -639,7 +671,8 @@ with buildings:
         hide_index=True
     )
 
-# ----------------------- TRENDS --------------------------
+
+# ========================= TRENDS ========================
 
 with trends:
     st.markdown(
@@ -711,7 +744,8 @@ with trends:
 
         st.plotly_chart(fig, use_container_width=True)
 
-# ----------------------- PREDICTION ----------------------
+
+# ========================= PREDICTION ====================
 
 with prediction:
     st.markdown(
@@ -810,7 +844,8 @@ with prediction:
         "They are not produced by a trained machine-learning model."
     )
 
-# ----------------------- ALERTS --------------------------
+
+# ========================= ALERTS =========================
 
 with alerts:
     st.markdown(
@@ -828,8 +863,7 @@ with alerts:
         )
 
         st.caption(
-            "Alerts will appear here when Alert_Flag is set to Yes "
-            "in the dataset."
+            "Alerts will appear here when Alert_Flag is set to Yes in the dataset."
         )
 
     else:
@@ -856,7 +890,8 @@ with alerts:
             hide_index=True
         )
 
-# ----------------------- SUSTAINABILITY ------------------
+
+# ========================= SUSTAINABILITY ================
 
 with sustainability:
     st.markdown(
@@ -952,15 +987,3 @@ with sustainability:
             "Review energy intensity and investigate buildings "
             "with higher usage per person."
         )
-
-# ----------------------- FOOTER --------------------------
-
-st.markdown("---")
-
-st.markdown(
-    "<div style='text-align:center;color:#8794a8;font-size:11px;'>"
-    "SMART CAMPUS ENERGY MONITORING SYSTEM &nbsp; • &nbsp; "
-    "ACADEMIC DEMONSTRATION DASHBOARD &nbsp; • &nbsp; SYNTHETIC DATASET"
-    "</div>",
-    unsafe_allow_html=True
-)
